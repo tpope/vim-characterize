@@ -75,11 +75,8 @@ let s:html_entities = {
       \ "\u003a": '&colon;',
       \ "\u003b": '&semi;',
       \ "\u003c": '&lt; &LT;',
-      \ "\u003c\u20d2": '&nvlt;',
       \ "\u003d": '&equals;',
-      \ "\u003d\u20e5": '&bne;',
       \ "\u003e": '&gt; &GT;',
-      \ "\u003e\u20d2": '&nvgt;',
       \ "\u003f": '&quest;',
       \ "\u0040": '&commat;',
       \ "\u005b": '&lbrack; &lsqb;',
@@ -188,6 +185,14 @@ let s:html_entities = {
       \ "\u00fd": '&yacute;',
       \ "\u00fe": '&thorn;',
       \ "\u00ff": '&yuml;',
+      \ }
+
+" With a single-byte encoding, higher code points can alias existing keys.
+if &encoding ==# 'utf-8'
+  call extend(s:html_entities, {
+      \ "\u003c\u20d2": '&nvlt;',
+      \ "\u003d\u20e5": '&bne;',
+      \ "\u003e\u20d2": '&nvgt;',
       \ "\u0100": '&Amacr;',
       \ "\u0101": '&amacr;',
       \ "\u0102": '&Abreve;',
@@ -1568,7 +1573,8 @@ let s:html_entities = {
       \ "\U1d568": '&wopf;',
       \ "\U1d569": '&xopf;',
       \ "\U1d56a": '&yopf;',
-      \ "\U1d56b": '&zopf;'}
+      \ "\U1d56b": '&zopf;'})
+endif
 
 let s:emojis = {
       \ 0x00a9: [':copyright:'],
